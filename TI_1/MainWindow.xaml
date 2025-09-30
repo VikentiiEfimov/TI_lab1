@@ -1,0 +1,155 @@
+﻿<Window x:Class="PaymentSystem.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Платежная система"
+        Height="500"
+        Width="650">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Список операций -->
+        <ListBox x:Name="OperationsList"
+                 SelectionChanged="OperationsList_SelectionChanged"
+                 Grid.Column="0">
+            <ListBoxItem>Перевод между своими счетами</ListBoxItem>
+            <ListBoxItem>Перевод на другой счёт</ListBoxItem>
+            <ListBoxItem>Оплата мобильного телефона</ListBoxItem>
+        </ListBox>
+
+        <!-- Правая панель -->
+        <StackPanel x:Name="OperationPanel"
+                    Grid.Column="1"
+                    Margin="20">
+            <TextBlock x:Name="OperationTitle"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Margin="0,0,0,10" />
+
+            <!-- Вкладка 1: перевод между своими -->
+            <StackPanel x:Name="OwnAccountsPanel"
+                        Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,5">
+                    <TextBlock Text="Текущий счёт:"
+                               Width="180" />
+                    <TextBlock x:Name="CurrentBalanceText"
+                               FontWeight="Bold" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,5">
+                    <TextBlock Text="Сберегательный счёт:"
+                               Width="180" />
+                    <TextBlock x:Name="SavingsBalanceText"
+                               FontWeight="Bold" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,5">
+                    <TextBlock Text="Сумма перевода:"
+                               Width="180" />
+                    <TextBox x:Name="OwnAmountBox"
+                             Width="100" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,10,0,10">
+                    <Button Content="Поменять"
+                            Width="100"
+                            Margin="0,0,10,0"
+                            Click="SwapAccounts" />
+                    <Button Content="Выполнить перевод"
+                            Width="150"
+                            Click="ExecuteOwnTransfer" />
+                </StackPanel>
+                <Border x:Name="OwnStatusBorder"
+                        Margin="0,5,0,0"
+                        Padding="5"
+                        Background="Gray"
+                        CornerRadius="5">
+                    <TextBlock x:Name="OwnStatusText"
+                               Foreground="White" />
+                </Border>
+            </StackPanel>
+
+            <!-- Вкладка 2: перевод на другой счёт -->
+            <StackPanel x:Name="ToOtherPanel"
+                        Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,5">
+                    <TextBlock x:Name="SourceLabel"
+                               Text="Текущий счёт (основной):"
+                               Width="200" />
+                    <TextBlock x:Name="SourceBalanceText"
+                               FontWeight="Bold" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,5">
+                    <TextBlock Text="Счёт-получатель:"
+                               Width="200" />
+                    <TextBox x:Name="OtherTargetBox"
+                             Width="150" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,5">
+                    <TextBlock Text="Сумма:"
+                               Width="200" />
+                    <TextBox x:Name="OtherAmountBox"
+                             Width="100" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,10,0,10">
+                    <Button Content="Поменять"
+                            Width="100"
+                            Margin="0,0,10,0"
+                            Click="SwapOtherSource" />
+                    <Button Content="Выполнить перевод"
+                            Width="150"
+                            Click="ExecuteOtherTransfer" />
+                </StackPanel>
+                <Border x:Name="OtherStatusBorder"
+                        Margin="0,5,0,0"
+                        Padding="5"
+                        Background="Gray"
+                        CornerRadius="5">
+                    <TextBlock x:Name="OtherStatusText"
+                               Foreground="White" />
+                </Border>
+            </StackPanel>
+            <!-- Вкладка 3: оплата мобильного -->
+            <StackPanel x:Name="MobilePanel"
+                        Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,5">
+                    <TextBlock Text="Счёт-источник:"
+                               Width="150" />
+                    <TextBox x:Name="MobileSourceBox"
+                             Width="150" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,5">
+                    <TextBlock Text="Сумма:"
+                               Width="150" />
+                    <TextBox x:Name="MobileAmountBox"
+                             Width="150" />
+                </StackPanel>
+                <Button Content="Оплатить"
+                        Width="150"
+                        Click="ExecuteMobilePayment" />
+                <Border x:Name="MobileStatusBorder"
+                        Margin="0,5,0,0"
+                        Padding="5"
+                        Background="Gray"
+                        CornerRadius="5">
+                    <TextBlock x:Name="MobileStatusText"
+                               Foreground="White" />
+                </Border>
+            </StackPanel>
+
+            <!-- Сообщения -->
+            <TextBlock x:Name="MessageBlock"
+                       Margin="0,15,0,0"
+                       Foreground="Green" />
+        </StackPanel>
+    </Grid>
+</Window>
